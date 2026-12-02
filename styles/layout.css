@@ -1040,21 +1040,29 @@
 }
 
 /* Grid items do not collapse margins, so the first block of each column
-   pushed its top down by its own margin. A column is a wrapper div or a bare
-   grid block. Slidev sets the code wrapper margin with !important, and the
-   first li margin collapses out through its list. */
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper)),
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > :first-child,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > .slidev-code-wrapper > pre,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > .slidev-code-wrapper:first-child > pre,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :is(ul, ol) > li:first-child,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > :is(ul, ol):first-child > li:first-child {
-  margin-top: 0;
-}
+   keeps its top margin. Flush only when every column is a known shape;
+   other grids keep their margins. A first li margin collapses out through
+   its list. Slidev sets the code wrapper margin with !important. :has()
+   cannot nest, so the unknown-shape tests are separate clauses. */
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered):not(
+    :has(> :not(p, ul, ol, table, blockquote, h2, h3, h4, .slidev-code-wrapper, .hebmu-card, .hebmu-callout, div:not([class]))),
+    :has(> div:not([class]) > :first-child:not(p, ul, ol, table, blockquote, h2, h3, h4, .slidev-code-wrapper, .hebmu-card, .hebmu-callout)),
+    :has(> :is(ul, ol) > li:first-child > :is(p, ul, ol, div, pre, blockquote, table)),
+    :has(> div:not([class]) > :is(ul, ol):first-child > li:first-child > :is(p, ul, ol, div, pre, blockquote, table))
+  ) {
+  > :not(div:not([class])),
+  > div:not([class]) > :first-child,
+  > .slidev-code-wrapper > pre,
+  > div:not([class]) > .slidev-code-wrapper:first-child > pre,
+  > :is(ul, ol) > li:first-child,
+  > div:not([class]) > :is(ul, ol):first-child > li:first-child {
+    margin-top: 0;
+  }
 
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > .slidev-code-wrapper,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > .slidev-code-wrapper:first-child {
-  margin-top: 0 !important;
+  > .slidev-code-wrapper,
+  > div:not([class]) > .slidev-code-wrapper:first-child {
+    margin-top: 0 !important;
+  }
 }
 
 .slidev-layout .keynote-stage .hebmu-card,
