@@ -8,6 +8,23 @@ Pre-1.0, breaking changes bump the minor version. This package is not published
 to npm — consumer decks install it via a `file:` path or git, so a release here
 is the version bump plus these notes.
 
+## [0.6.4] - 2026-12-02
+
+### Fixed
+
+- **Column first elements sit flush with the grid top.** Lecturers whose
+  two-column slides start with a code block on one side and text on the
+  other see both columns start at the same height. This covers columns
+  wrapped in a plain `<div>` and blocks placed directly in the grid, and a
+  list or a `maxHeight` code block counts as a first element. The flush
+  applies only when every column starts with a paragraph, list, table,
+  quote, heading, code block, card, or callout. A grid with any other
+  column keeps its old margins, for example a column that starts with a
+  component, a math block, a diagram, or a list item that holds a paragraph.
+  Card and callout contents stay unchanged. `is-centered` grids stay
+  unchanged. The fixture slides `列首元素贴齐` and `列首元素贴齐 · 无包裹列`
+  in `example.md` cover both shapes.
+
 ## [0.6.3] - 2026-11-14
 
 ### Added

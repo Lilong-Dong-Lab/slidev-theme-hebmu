@@ -775,6 +775,87 @@ scale(x, center = TRUE, scale = TRUE)
 <div class="hebmu-source">fixture：紧凑密度下的同一布局（compact 间距 10px）。</div>
 
 ---
+layout: default
+---
+
+# 列首元素贴齐（fixture: 列首）
+
+<div class="hebmu-columns">
+
+<div>
+
+```python
+deg = dict(G.degree())
+top = sorted(deg, key=deg.get)[-5:]
+```
+
+</div>
+
+<div>
+
+**读法**：`deg` 是节点到度数的字典。
+
+排序后取末尾 5 个，即度数最高的枢纽候选。
+
+</div>
+
+</div>
+
+<div class="hebmu-columns">
+
+<div>
+
+```python {maxHeight:'120px'}
+deg = dict(G.degree())
+top = sorted(deg, key=deg.get)[-5:]
+```
+
+</div>
+
+<div>
+
+**读法**：同上，左列代码带 `maxHeight`。
+
+滚动容器的外边距不与代码块合并。
+
+</div>
+
+</div>
+
+<div class="hebmu-source">fixture：左列以代码块起首，右列以加粗段落起首；上组为普通代码块，下组为 maxHeight 滚动容器。两列顶端都贴齐网格顶端。</div>
+
+---
+layout: default
+---
+
+# 列首元素贴齐 · 无包裹列（fixture: 列首）
+
+<div class="hebmu-columns">
+
+```python
+deg = dict(G.degree())
+top = sorted(deg, key=deg.get)[-5:]
+```
+
+**读法**：`deg` 是节点到度数的字典，列直接放在网格里，没有外层 div。
+
+</div>
+
+<div class="hebmu-columns">
+
+- 先看度数
+- 再看介数
+
+```python {maxHeight:'120px'}
+deg = dict(G.degree())
+top = sorted(deg, key=deg.get)[-5:]
+```
+
+</div>
+
+<div class="hebmu-source">fixture：列内容直接作为网格子项（无包裹 div）。上组为代码块与段落，下组为列表与 maxHeight 代码块。两列顶端都贴齐网格顶端。</div>
+
+---
 layout: end
 endMessage: '谢谢！'
 endMessageEn: 'Thank You!'

@@ -1039,6 +1039,32 @@
   align-items: center;
 }
 
+/* Grid items do not collapse margins, so the first block of each column
+   keeps its top margin. Flush only when every column is a known shape;
+   other grids keep their margins. A first li margin collapses out through
+   its list. Slidev sets the code wrapper margin with !important. :has()
+   cannot nest, so the unknown-shape tests are separate clauses. */
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered):not(
+    :has(> :not(p, ul, ol, table, blockquote, h2, h3, h4, .slidev-code-wrapper, .hebmu-card, .hebmu-callout, div:not([class]))),
+    :has(> div:not([class]) > :first-child:not(p, ul, ol, table, blockquote, h2, h3, h4, .slidev-code-wrapper, .hebmu-card, .hebmu-callout)),
+    :has(> :is(ul, ol) > li:first-child > :is(p, ul, ol, div, pre, blockquote, table)),
+    :has(> div:not([class]) > :is(ul, ol):first-child > li:first-child > :is(p, ul, ol, div, pre, blockquote, table))
+  ) {
+  > :not(div:not([class])),
+  > div:not([class]) > :first-child,
+  > .slidev-code-wrapper > pre,
+  > div:not([class]) > .slidev-code-wrapper:first-child > pre,
+  > :is(ul, ol) > li:first-child,
+  > div:not([class]) > :is(ul, ol):first-child > li:first-child {
+    margin-top: 0;
+  }
+
+  > .slidev-code-wrapper,
+  > div:not([class]) > .slidev-code-wrapper:first-child {
+    margin-top: 0 !important;
+  }
+}
+
 .slidev-layout .keynote-stage .hebmu-card,
 .slidev-layout .keynote-stage .hebmu-callout {
   margin-top: 12px;
