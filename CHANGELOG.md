@@ -8,6 +8,17 @@ Pre-1.0, breaking changes bump the minor version. This package is not published
 to npm — consumer decks install it via a `file:` path or git, so a release here
 is the version bump plus these notes.
 
+## [0.6.4] - 2026-12-02
+
+### Fixed
+
+- **Plain column first elements sit flush with the grid top.** Lecturers
+  whose two-column slides start with a code block on one side and text on
+  the other see both columns start at the same height. Card and callout
+  contents stay unchanged. `is-centered` grids stay unchanged. The fixture
+  slide `列首元素贴齐` in `example.md` places a code block beside a text
+  paragraph.
+
 ## [0.6.3] - 2026-11-14
 
 ### Added

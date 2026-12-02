@@ -1039,6 +1039,18 @@
   align-items: center;
 }
 
+/* Grid items do not collapse margins, so a first paragraph's margin and a
+   first code block's margin (Slidev wrapper, set with !important, or the pre
+   inside a maxHeight wrapper) pushed column tops to different heights. */
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > :first-child,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > .slidev-code-wrapper:first-child > pre {
+  margin-top: 0;
+}
+
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > .slidev-code-wrapper:first-child {
+  margin-top: 0 !important;
+}
+
 .slidev-layout .keynote-stage .hebmu-card,
 .slidev-layout .keynote-stage .hebmu-callout {
   margin-top: 12px;
