@@ -12,12 +12,14 @@ is the version bump plus these notes.
 
 ### Fixed
 
-- **Plain column first elements sit flush with the grid top.** Lecturers
-  whose two-column slides start with a code block on one side and text on
-  the other see both columns start at the same height. Card and callout
-  contents stay unchanged. `is-centered` grids stay unchanged. The fixture
-  slide `列首元素贴齐` in `example.md` places a code block beside a text
-  paragraph.
+- **Column first elements sit flush with the grid top.** Lecturers whose
+  two-column slides start with a code block on one side and text on the
+  other see both columns start at the same height. This covers columns
+  wrapped in a `<div>` and blocks placed directly in the grid, and it also
+  covers a list or a `maxHeight` code block as the first element. Card and
+  callout contents stay unchanged. `is-centered` grids stay unchanged. The
+  fixture slides `列首元素贴齐` and `列首元素贴齐 · 无包裹列` in
+  `example.md` cover both shapes.
 
 ## [0.6.3] - 2026-11-14
 

@@ -1039,15 +1039,21 @@
   align-items: center;
 }
 
-/* Grid items do not collapse margins, so a first paragraph's margin and a
-   first code block's margin (Slidev wrapper, set with !important, or the pre
-   inside a maxHeight wrapper) pushed column tops to different heights. */
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > :first-child,
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > .slidev-code-wrapper:first-child > pre {
+/* Grid items do not collapse margins, so the first block of each column
+   pushed its top down by its own margin. A column is a wrapper div or a bare
+   grid block. Slidev sets the code wrapper margin with !important, and the
+   first li margin collapses out through its list. */
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper)),
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > :first-child,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > .slidev-code-wrapper > pre,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > .slidev-code-wrapper:first-child > pre,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :is(ul, ol) > li:first-child,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > :is(ul, ol):first-child > li:first-child {
   margin-top: 0;
 }
 
-.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > :not(.hebmu-card, .hebmu-callout) > .slidev-code-wrapper:first-child {
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > .slidev-code-wrapper,
+.slidev-layout .keynote-stage .hebmu-columns:not(.is-centered) > div:not(.hebmu-card, .hebmu-callout, .slidev-code-wrapper) > .slidev-code-wrapper:first-child {
   margin-top: 0 !important;
 }
 
