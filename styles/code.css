@@ -38,6 +38,13 @@
   padding: 0;
 }
 
+/* A column pane is about 460px wide and nobody can scroll a projected pre.
+   Wrap long lines instead of clipping them. Same overflow-wrap as body text. */
+.slidev-layout .hebmu-columns pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .slidev-layout.keynote-density-compact pre {
   padding: 0.55rem 0.75rem;
   margin: 0.5rem 0;
